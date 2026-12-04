@@ -1,5 +1,5 @@
 // Çalıştırma: proje kökünde `dart test` (veya Flutter projesinde `flutter test`)
-// Dosya yeri: test/syllabifier_test.dart, kaynak: lib/syllabifier.dart
+// Dosya yeri: test/syllabifier_test.dart, kaynak: prototypes/syllabifier.dart
 import 'package:test/test.dart';
 import '../prototypes/syllabifier.dart';
 
