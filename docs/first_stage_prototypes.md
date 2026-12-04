@@ -197,7 +197,13 @@ Heceleme modülü Dart SDK 3.5.4 kullanılarak test edilmiştir. H1–H15 senary
 | H13 | ki-tap-e-vi | ki-tap-e-vi | Geçti |
 | H14 | a-ğaç | a-ğaç | Geçti |
 | H15 | öğ-ret-men | öğ-ret-men | Geçti |
-**Geliştirme seti sonucu:** Geliştirme setindeki (30–100 kelime) doğruluk oranı ve hatalı kelimeler buraya eklenecektir.
+**Geliştirme seti sonucu:** `data/dev_words.csv` dosyasındaki 50 kelimelik geliştirme seti (tek ve çok heceli, ünsüz kümeli, yan yana ünlülü, büyük harfle başlayan ve yabancı kökenli kelimeler) `bin/evaluate_syllabifier.dart` betiğiyle değerlendirilmiştir. Referans heceler elle hazırlanmıştır. Kelime bazlı doğruluk **%96** bulunmuştur (50 kelimeden 48'i doğru).
+
+| Kelime | Referans | Algoritmanın çıktısı | Hata türü |
+| --- | --- | --- | --- |
+| sürpriz  | sür-priz | sürp-riz | Yabancı kökenli, üç ünsüz yan yana (K5) |
+| elektrik | e-lek-trik | e-lekt-rik | Yabancı kökenli, üç ünsüz yan yana (K5) |
+İki hata da yabancı kökenli kelimelerde, üç ünsüzün yan yana geldiği yerde çıkmıştır. K5 kuralı sonuncu ünsüzü sonraki heceye aktarır, oysa bu kelimelerde "pr" ve "tr" ünsüz kümesi birlikte sonraki heceye gider. Bu durum, 1.6 bölümünde belirtilen yabancı kökenli kelime sınırlılığının somut bir örneğidir. Geliştirme seti kuralları iyileştirmek için kullanılabilir; final değerlendirmede kullanılacak 300 kelimelik test seti bu setten ayrı hazırlanacaktır.
 ## **Bölüm 2: Adaptif Zorluk Sistemi**
 ### **2.1 Amaç**
 Kullanıcının harf eşleştirme oyunundaki performansına göre zorluk seviyesini kural tabanlı biçimde ayarlamak.
