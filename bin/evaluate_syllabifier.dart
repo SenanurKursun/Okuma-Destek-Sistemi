@@ -1,3 +1,11 @@
+// Geliştirme setinde heceleme doğruluğunu hesaplar.
+//
+// Kullanım (depo kökünden):
+//   dart run bin/evaluate_syllabifier.dart
+//   dart run bin/evaluate_syllabifier.dart data/baska_liste.csv
+//
+// CSV biçimi: ilk satır başlık (kelime,hece); sonraki satırlar "kelime,ka-lem".
+// Beklenen heceler küçük harfle yazılır (algoritma çıktısı küçük harftir).
 import 'dart:io';
 
 import '../prototypes/syllabifier.dart';

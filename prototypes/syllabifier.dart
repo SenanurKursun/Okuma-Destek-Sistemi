@@ -1,30 +1,31 @@
 /// Kural tabanlı Türkçe hece ayırıcı (prototip).
 ///
-/// Temel fikir: Her hecede tek ünlü vardır. İki ünlü arasındaki ünsüzlerin
-/// SONUNCUSU yeni heceyi başlatır; arada ünsüz yoksa kesim iki ünlünün arasındadır.
+/// Temel fikir: Her hecede tek ünlü vardır.
+/// İki ünlü arasındaki ünsüzlerin sayısına göre kesim yapılır.
 library;
 
 const String _unluler = 'aeıioöuü';
 
-/// Kurala uymayan kelimeler (yabancı kökenli, birleşik). Anahtar küçük harftir.
+/// Kurala uymayan kelimeler (birleşik kelimeler).
+/// Anahtar küçük harftir.
 const Map<String, List<String>> _istisnalar = {
-  'kontrol': ['kon', 'trol'],
   'kitapevi': ['ki', 'tap', 'e', 'vi'],
 };
 
 /// Türkçe küçük harf dönüşümü.
-/// Dart'ın toLowerCase() fonksiyonu I'yı ı'ya, İ'yi i'ye çevirmediği için
-/// önce bu iki harf elle dönüştürülür.
+/// Dart'ın toLowerCase() fonksiyonu I'yı ı'ya,
+/// İ'yi i'ye çevirmediği için önce elle dönüştürülür.
 String turkceKucukHarf(String s) =>
     s.replaceAll('I', 'ı').replaceAll('İ', 'i').toLowerCase();
 
 /// Tek bir kelimeyi hecelerine ayırır. Çıktı küçük harftir.
 ///
 /// - Boş girdi için boş liste döner.
-/// - Ünlü içermeyen veya tek heceli girdi (rakam, noktalama, "tren") olduğu gibi döner.
+/// - Ünlü içermeyen veya tek heceli girdi olduğu gibi döner.
 /// - Girdi tek kelime olmalıdır; noktalama önceden temizlenmelidir.
 List<String> hecele(String kelime) {
   if (kelime.isEmpty) return [];
+
   final k = turkceKucukHarf(kelime);
 
   // Önce istisna listesine bak.
@@ -34,26 +35,47 @@ List<String> hecele(String kelime) {
   // Ünlülerin konumlarını bul.
   final unluKonumlari = <int>[];
   for (var i = 0; i < k.length; i++) {
-    if (_unluler.contains(k[i])) unluKonumlari.add(i);
+    if (_unluler.contains(k[i])) {
+      unluKonumlari.add(i);
+    }
   }
+
   if (unluKonumlari.length <= 1) return [k];
+
+  // Ünsüz + r kümeleri.
+  const String rKumesi = 'ptkbdgf';
 
   // Her ardışık ünlü çifti için kesim noktasını belirle.
   final kesimler = <int>[];
+
   for (var i = 0; i < unluKonumlari.length - 1; i++) {
     final a = unluKonumlari[i];
     final b = unluKonumlari[i + 1];
-    final arada = b - a - 1; // aradaki ünsüz sayısı
-    kesimler.add(arada == 0 ? b : b - 1);
+    final arada = b - a - 1;
+
+    if (arada == 0) {
+      // İki ünlü yan yana ise aralarından kes.
+      kesimler.add(b);
+    } else if (arada >= 3 && rKumesi.contains(k[b - 2]) && k[b - 1] == 'r') {
+      // Üç ünsüzün son ikisi ünsüz + r ise
+      // bu iki harfi birlikte sonraki heceye taşı.
+      kesimler.add(b - 2);
+    } else {
+      // Diğer durumlarda son ünsüz sonraki heceye geçer.
+      kesimler.add(b - 1);
+    }
   }
 
   // Kesim noktalarından kelimeyi parçala.
   final heceler = <String>[];
   var bas = 0;
+
   for (final kesim in kesimler) {
     heceler.add(k.substring(bas, kesim));
     bas = kesim;
   }
+
   heceler.add(k.substring(bas));
+
   return heceler;
 }

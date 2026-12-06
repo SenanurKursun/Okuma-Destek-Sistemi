@@ -55,7 +55,7 @@ Kullanıcının harf eşleştirme oyunundaki performansına göre zorluk seviyes
 | A10 | Aynı seed ile iki motor çalıştırılır | Aynı soru dizisi |
 
 ## 8. Test sonuçları
-Adaptif zorluk sistemi Dart SDK 3.11.5 kullanılarak test edilmiştir. Testler dart run bin/simulate.dart komutuyla çalıştırılmıştır.
+Adaptif zorluk sistemi Dart SDK 3.11.5 kullanılarak test edilmiştir. Testler `dart test` komutuyla (`test/adaptive_engine_test.dart`) çalıştırılmıştır. `dart run bin/simulate.dart` betiği aynı senaryoları konsolda gösterir.
 
 Hazırlanan 10 test senaryosunun tamamı başarılı sonuçlanmıştır.
 

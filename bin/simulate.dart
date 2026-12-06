@@ -102,5 +102,5 @@ void main() {
     'A10 - aynı Random tohumu aynı soru dizisini üretir',
   );
 
-  print('\\nTüm adaptif sistem kontrolleri tamamlandı.');
+  print('\nTüm adaptif sistem kontrolleri tamamlandı.');
 }
