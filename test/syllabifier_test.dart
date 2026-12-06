@@ -1,5 +1,3 @@
-// Çalıştırma: proje kökünde `dart test` (veya Flutter projesinde `flutter test`)
-// Dosya yeri: test/syllabifier_test.dart, kaynak: prototypes/syllabifier.dart
 import 'package:test/test.dart';
 import '../prototypes/syllabifier.dart';
 
@@ -30,23 +28,38 @@ void main() {
   group('Ek senaryolar', () {
     test('büyük I: Isparta',
         () => expect(hecele('Isparta'), ['ıs', 'par', 'ta']));
-    test('istisna: kontrol', () => expect(hecele('kontrol'), ['kon', 'trol']));
+    test('Batı kökenli (TDK): kontrol',
+        () => expect(hecele('kontrol'), ['kont', 'rol']));
     test('istisna: kitapevi',
         () => expect(hecele('kitapevi'), ['ki', 'tap', 'e', 'vi']));
     test('ğ içeren: ağaç', () => expect(hecele('ağaç'), ['a', 'ğaç']));
     test('öğretmen', () => expect(hecele('öğretmen'), ['öğ', 'ret', 'men']));
   });
-  test('Ünsüz + r kümeleri doğru hecelenir', () {
-    expect(hecele('sürpriz'), ['sür', 'priz']);
-    expect(hecele('elektrik'), ['e', 'lek', 'trik']);
-    expect(hecele('kontrol'), ['kon', 'trol']);
-    expect(hecele('yurtlar'), ['yurt', 'lar']);
+
+  group('Ünsüz + r kümesi (K5) ve Batı kökenli kelimeler', () {
+    test('Ünsüz + r kümeleri doğru hecelenir', () {
+      expect(hecele('sürpriz'), ['sürp', 'riz']);
+      expect(hecele('elektrik'), ['e', 'lek', 'trik']);
+      expect(hecele('kontrol'), ['kont', 'rol']);
+      expect(hecele('yurtlar'), ['yurt', 'lar']);
+    });
+
+    test('İki ve dört ünsüzlü kelimeler bozulmaz', () {
+      expect(hecele('ekran'), ['ek', 'ran']);
+      expect(hecele('metro'), ['met', 'ro']);
+      expect(hecele('kibrit'), ['kib', 'rit']);
+      expect(hecele('ekstra'), ['eks', 'tra']);
+      expect(hecele('ekspres'), ['eks', 'pres']);
+    });
+
+    test('TDK Yazım Kılavuzu örnekleri ve tiyatro', () {
+      expect(hecele('bandrol'), ['band', 'rol']);
+      expect(hecele('portre'), ['port', 're']);
+      expect(hecele('program'), ['prog', 'ram']);
+      expect(hecele('santral'), ['sant', 'ral']);
+      expect(hecele('tundra'), ['tund', 'ra']);
+      expect(hecele('volfram'), ['volf', 'ram']);
+      expect(hecele('tiyatro'), ['ti', 'yat', 'ro']);
+    });
   });
-  test('İki ve dört ünsüzlü kelimeler bozulmaz', () {
-  expect(hecele('ekran'), ['ek', 'ran']);
-  expect(hecele('metro'), ['met', 'ro']);
-  expect(hecele('kibrit'), ['kib', 'rit']);
-  expect(hecele('ekstra'), ['eks', 'tra']);
-  expect(hecele('ekspres'), ['eks', 'pres']);
-});
 }

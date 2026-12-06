@@ -45,6 +45,9 @@ List<String> hecele(String kelime) {
   // Ünsüz + r kümeleri.
   const String rKumesi = 'ptkbdgf';
 
+  // Kümeden önce gelen ve kümenin birlikte taşınmasını engelleyen ünsüzler.
+  const String sonorUnsuzler = 'nrlm';
+
   // Her ardışık ünlü çifti için kesim noktasını belirle.
   final kesimler = <int>[];
 
@@ -56,9 +59,12 @@ List<String> hecele(String kelime) {
     if (arada == 0) {
       // İki ünlü yan yana ise aralarından kes.
       kesimler.add(b);
-    } else if (arada >= 3 && rKumesi.contains(k[b - 2]) && k[b - 1] == 'r') {
-      // Üç ünsüzün son ikisi ünsüz + r ise
-      // bu iki harfi birlikte sonraki heceye taşı.
+    } else if (arada >= 3 &&
+        rKumesi.contains(k[b - 2]) &&
+        k[b - 1] == 'r' &&
+        !sonorUnsuzler.contains(k[b - 3])) {
+      // Kümeden önceki ünsüz n, r, l veya m ise
+      // ünsüz + r kümesi birlikte sonraki heceye taşınmaz.
       kesimler.add(b - 2);
     } else {
       // Diğer durumlarda son ünsüz sonraki heceye geçer.
